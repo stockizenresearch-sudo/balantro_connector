@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\xampp\\htdocs\\Balantro-Tally-Connector-1.7.19\\Source\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8A1F2C3D-4B5E-4F60-9A71-B2C3D4E5F601}|BalantroTallyConnector\\BalantroTallyConnector.csproj|D:\\xampp\\htdocs\\Balantro-Tally-Connector-1.7.19\\Source\\balantrotallyconnector\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{8A1F2C3D-4B5E-4F60-9A71-B2C3D4E5F601}|BalantroTallyConnector\\BalantroTallyConnector.csproj|solutionrelative:balantrotallyconnector\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "App.config",
+              "DocumentMoniker": "D:\\xampp\\htdocs\\Balantro-Tally-Connector-1.7.19\\Source\\BalantroTallyConnector\\App.config",
+              "RelativeDocumentMoniker": "BalantroTallyConnector\\App.config",
+              "ToolTip": "D:\\xampp\\htdocs\\Balantro-Tally-Connector-1.7.19\\Source\\BalantroTallyConnector\\App.config",
+              "RelativeToolTip": "BalantroTallyConnector\\App.config",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAB4AAACKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-16T08:01:20.42Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

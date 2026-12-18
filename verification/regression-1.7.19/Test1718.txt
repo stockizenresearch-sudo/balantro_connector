@@ -1,0 +1,17 @@
+Balantro Tally Connector 1.7.18 MOCK tests 2026-12-16 13:15
+Simulated Tally (mocktally17) on port 9400; in-memory store. Not real TallyPrime / SQL Server.
+
+PASS U1  Grouping: same ledger (any case) and rate added up; another rate stays apart; first-seen order kept
+     Sales synced=5, Purchase synced=1, Credit Notes synced=1, Debit Notes synced=1 | errors: Journal (JV): The given key 'JV' was not present in the dictionary. / Bank (Payment / Receipt / Contra): The given key 'BNK' was not present in the dictionary.
+PASS G1  Sales, 2 rows at 18%, intra-state: ONE CGST 1,350 and ONE SGST 1,350 line; one Sales GST 18% line of 15,000; balanced   [Patel & Sons -17700.00, Sales GST 18% 15000.00, SGST 1350.00, CGST 1350.00]
+PASS G2  Sales, 18% + 12%: the rates stay apart (CGST 900 and CGST 300, SGST 900 and SGST 300); total 17,400   [Mehta Textiles -17400.00, Sales GST 18% 10000.00, Sales GST 12% 5000.00, SGST 900.00, CGST 900.00, SGST 300.00, CGST 300.00]
+PASS G3  Sales, 2 rows at 18%, inter-state: ONE IGST line of 2,700   [Joshi Brothers -17700.00, Sales GST 18% 15000.00, IGST 2700.00]
+PASS G4  Sales With Item, two items at 18%: ONE CGST 270 and ONE SGST 270   [Desai Enterprises -3540.00, SGST 270.00, CGST 270.00 (+ 2 item lines)]
+PASS G5  Paise: 3 rows of 333.33 at 18% -> one Sales line 999.99, CGST 90.00, SGST 90.00, round off 0.01, party 1,180.00, balanced   [Ambika Steel -1180.00, Sales GST 18% 999.99, SGST 90.00, CGST 90.00, Round Off 0.01]
+PASS G6  Purchase, 2 rows at 18% inter-state: ONE IGST 2,700 (debit); Purchase GST 18% once 15,000 (debit); party credit 17,700   [Tata Steel Ltd 17700.00, Purchase GST 18% -15000.00, IGST -2700.00]
+PASS G7  Credit Note, 2 rows at 18%: ONE CGST and ONE SGST (debit 1,350 each); party credit 17,700   [Patel & Sons 17700.00, Sales GST 18% -15000.00, SGST -1350.00, CGST -1350.00]
+PASS G8  Debit Note, 2 rows at 18%: ONE CGST and ONE SGST (credit 1,350 each); party debit 17,700   [Tata Steel Ltd -17700.00, Purchase GST 18% 15000.00, SGST 1350.00, CGST 1350.00]
+PASS G9  All 8 entries synced   [ |  |  |  |  |  |  | ]
+
+RESULT: 10 passed, 0 failed
+

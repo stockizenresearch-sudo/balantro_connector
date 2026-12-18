@@ -1,0 +1,25 @@
+Balantro Tally Connector (code under test) - 1.7.19 end-to-end checks run on the OLD code 2026-12-16 13:10
+U: lookup and XML unit tests (no Tally). E: simulated Tally (mocktally17) on port 9315 + in-memory store. Not real TallyPrime / SQL Server.
+
+PASS E0  Setup: Tally has 'SALES  18%' (two spaces), 'Discount 5%' and 'Discount  5%'; the other company has 'Export  Sales'   [<RESPONSE><CREATED>3</CREATED><ALTERED>0</ALTERED><DELETED>0</DELETED><LASTVCHID>0</LASTVCHID><LASTMID>0</LASTMID><COMBINED>0</COMBINED><IGNORED>0</IGNORED><ERR]
+     Sales failed=7, Sales synced=1, Purchase failed=1, Credit Notes failed=1, Debit Notes synced=1 | errors: Journal (JV): The given key 'JV' was not present in the dictionary. / Bank (Payment / Receipt / Contra): The given key 'BNK' was not present in the dictionary.
+FAIL E1  Sales (standard GST) with 'Sales 18%': Synced; Tally got the line on its own ledger 'SALES  18%' (10,000 Cr), CGST / SGST 900, party 11,800 Dr   [Ledger 'Sales 18%' does not exist in Tally. (not in Tally)]
+FAIL E2  Sales rate-wise GST, two rows 'Sales\u00A018%' (non-breaking space): ONE line 'SALES  18%' 15,000 (1.7.18 grouping kept), ONE CGST / SGST 1,350   [Ledger 'Sales 18%' does not exist in Tally. (not in Tally)]
+FAIL E3  Sales With Item, items' ledger 'SALES 18%': Synced, party 3,540 Dr, GST 270 + 270   [Ledger 'SALES 18%' does not exist in Tally. (not in Tally)]
+PASS E4  A ledger that does not exist: Failed with the same message as before ('Ledger 'Sales 28%' does not exist in Tally.'), nothing sent   [Ledger 'Sales 28%' does not exist in Tally.]
+FAIL E5  Ambiguous ('Discount   5%' vs Tally 'Discount 5%' and 'Discount  5%'): Failed, both named, nothing sent, nothing chosen   [Ledger 'Discount   5%' does not exist in Tally.]
+PASS E6  Ledger of another company ('Export  Sales' only in the other company): Failed 'does not exist', never taken from the other company   [Ledger 'Export Sales' does not exist in Tally.]
+FAIL E7  Party 'Patel  &  Sons' -> Tally party 'Patel & Sons' (party line and PARTYLEDGERNAME use Tally's name)   [Party ledger 'Patel  &  Sons' does not exist in Tally. (not in Tally)]
+PASS E8  Exact names (before-1.7.19 behaviour): Synced, sent exactly as before   ['Ambika Steel' -2360.00, 'Sales GST 18%' 2000.00, 'SGST' 180.00, 'CGST' 180.00]
+FAIL E9  Purchase 'purchase  gst  18%' -> 'Purchase GST 18%' 10,000 Dr; 'igst' (case only, sent as given) 1,800 Dr; party 11,800 Cr   [Ledger 'purchase  gst  18%' does not exist in Tally. (not in Tally)]
+FAIL E10  Credit Note 'Sales 18%' -> 'SALES  18%' 1,000 Dr, party 1,180 Cr   [Ledger 'Sales 18%' does not exist in Tally. (not in Tally)]
+PASS E11  Debit Note 'PURCHASE GST 18%' (case only): sent as given, as before 1.7.19 (Tally ignores case); 1,000 Cr, party 1,180 Dr   [ 'Tata Steel Ltd' -1180.00, 'PURCHASE GST 18%' 1000.00, 'SGST' 90.00, 'CGST' 90.00]
+FAIL E12  Ledger push of the website ledger 'Sales 18%': reported as already in Tally ('SALES  18%'); NO second ledger created   [sync_error= tally_guid=a1b2c3d4-l49 ledgers like it=2]
+FAIL E13  No ledger was created in Tally by the voucher pushes (ledger count unchanged)   [49 -> 50]
+FAIL L1  Log: the resolution is written ONCE per name, with company, GUID, group and the spaces shown   [0: ]
+FAIL L2  Log: a missing ledger is written once, with the company and how many names were read
+FAIL L3  Log: the ambiguous name is written once
+PASS L4  Log: no password / connection string
+
+RESULT: 6 passed, 12 failed
+

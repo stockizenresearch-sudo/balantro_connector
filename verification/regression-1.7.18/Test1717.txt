@@ -1,0 +1,39 @@
+Balantro Tally Connector 1.7.17 MOCK tests 2026-12-16 13:14
+Simulated Tally (mocktally17) on port 9400; in-memory store. Not real TallyPrime / SQL Server.
+
+PASS U1  Bank Name: Bank Accounts, Bank OD A/c, Bank OCC A/c and a sub-group of Bank OD A/c are bank ledgers; Petty Cash / Rent are not
+PASS U2  Contra: bank (also OD / OCC / sub-group) and cash (also a sub-group of Cash-in-Hand) ledgers are accepted; Rent / unknown are refused
+PASS U3  Narration: the old automatic OCR remarks become the invoice number (else the party); typed remarks unchanged
+     Sales failed=3, Sales synced=2, Purchase failed=1, Credit Notes failed=1, Debit Notes failed=1, Journal (JV) failed=1, Bank (Payment / Receipt / Contra) failed=3, Bank (Payment / Receipt / Contra) synced=11
+PASS P1  First Push: entries with a party / item / ledger not in Tally failed (S1, S2, S3, P1, C1, D1, J1); S4, S5 synced   [Party ledger 'Unknown Party Ltd' does not exist in Tally. | Ledger 'No Such Ledger' does not exist in Tally.]
+== K Bank Account / Bank OD / Bank OCC
+PASS K1  Payment and Receipt with a Bank OD ledger synced (B1, B2)
+PASS K2  Payment and Receipt with a Bank OCC ledger synced (B3, B4)
+PASS K3  Payment with a ledger in a sub-group of Bank OD A/c synced (B5)
+PASS K4  Contra HDFC Bank <- ICICI OD, Axis OCC <- Cash, SBI Cash Credit -> Cash synced (B6, B7, B8)   [ | ]
+PASS K5  Debit / credit sides: Payment = expense Dr, OD / OCC Cr; Receipt = OD / OCC Dr, party Cr
+PASS K6  Contra sides: money into the bank account Dr (HDFC 40,000 Dr / ICICI OD Cr; Axis OCC Dr / Cash Cr); withdrawal: Cash Dr / SBI Cash Credit Cr
+PASS K7  Contra with a ledger that is not bank / cash (Rent) refused before sending   [A Contra moves money between bank / cash ledgers only, but 'Rent' is under 'Indirect Expenses' (not Bank Accounts, Bank OD A/c, Bank OCC A/c or Cash-in-Hand). Choose Payment / Receipt on the website, or a bank / cash ledger.]
+PASS K8  Cash and an arbitrary ledger (Rent) are never treated as the bank (B10, B11 refused)
+PASS K9  Refused bank entries created nothing (Contra Rent, Cash / Rent as bank)
+PASS D1  Three identical bank receipts (same date, party, amount, no reference) are three vouchers in Tally   [3 voucher(s)]
+PASS O1  Old automatic OCR remarks not sent: narration = the invoice number; typed remarks sent unchanged   [R17/S/004 | Typed by the operator]
+== F Failed entries corrected on the website
+     counts (pending/failed) before: SAL 0/3 PUR 0/1 CN 0/1 DN 0/1 JV 0/1 LED 0/0 BNK 0/3
+     Refresh of failed entries: 10 checked, 9 corrected entries back to Pending, 1 not corrected (a retry is requested and approved on the website).
+     counts (pending/failed) after: SAL 2/1 PUR 1/0 CN 1/0 DN 1/0 JV 1/0 LED 0/0 BNK 3/0
+PASS F1  Refresh counts: Sales Failed 3 -> 1 and Pending 0 -> 2 (S1 header with the mark, S2 item-only change found by the data comparison)   [SAL 2/1 PUR 1/0 CN 1/0 DN 1/0 JV 1/0 LED 0/0 BNK 3/0]
+PASS F2  Refresh counts: Purchase, Credit Note, Debit Note, Journal each Failed 1 -> 0 and Pending 0 -> 1   [SAL 2/1 PUR 1/0 CN 1/0 DN 1/0 JV 1/0 LED 0/0 BNK 3/0]
+PASS F3  Refresh counts: Bank Failed 3 -> 0, Pending 0 -> 3 (Contra ledger, OD bank, the Laravel-written row)   [SAL 2/1 PUR 1/0 CN 1/0 DN 1/0 JV 1/0 LED 0/0 BNK 3/0]
+PASS F4  Ids and push history kept: same ids, attempts not touched, one audit row per return   [Refresh of failed entries: 10 checked, 9 corrected entries back to Pending, 1 not corrected (a retry is requested and approved on the website).]
+     Sales synced=2, Purchase synced=1, Credit Notes synced=1, Debit Notes synced=1, Journal (JV) synced=1, Bank (Payment / Receipt / Contra) synced=3
+PASS F5  Push sends every corrected entry once with the latest data: all Synced, Tally +9 vouchers   [ | +9]
+PASS F6  Tally got the corrected data: S1 party Mehta Textiles, J1 ledger Rent, B10 bank ICICI OD
+PASS F7  Refresh + Push + Refresh again: nothing sent twice   [+0]
+PASS N1  Failed Entries shows why S3 is still failed and what to do (not corrected: correct + Refresh counts, or request a retry)   [Needs correction: Not changed on the website since the failed push. Correct it on the website (Transaction Management or FM: Edit, Save), then click Refresh counts here: it moves to Pending and the next Push sends it. If the cause was fixed outside the entry (for example the ledger was created in Tally), request a retry on the website (Tally Sync > Push History); after approval click Run approved retries.]
+PASS N2  A corrected entry with an open retry request: listed as blocked with the reason; the list changed nothing   [Corrected - blocked: Corrected on the website, but not sent again automatically: a retry request is open on the website (it is sent by Run approved retries once approved).]
+PASS N3  Push does not bypass the open retry request (not sent, stays failed with the reason)
+PASS N4  After approval, Run approved retries sends it once (Synced, +1)   [Sales synced=1]
+
+RESULT: 26 passed, 0 failed
+

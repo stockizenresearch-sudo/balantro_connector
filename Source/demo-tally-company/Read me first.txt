@@ -1,0 +1,62 @@
+Demo company for Tally - Demo Pumps & Spares Pvt Ltd
+=====================================================
+
+A GST-registered trading company in Ahmedabad (pumps, motors, valves, pipes and spares), with 3 full years of
+books: 1-Apr-2023 to 31-Mar-2026. All names, GSTINs and PANs are invented for practice.
+
+WHAT IS INSIDE
+  1-Masters.xml               88 ledgers with opening balances (all major Balance Sheet and P&L heads),
+                              14 stock items with HSN and GST rate, 3 units, 6 stock groups
+  2-Vouchers-FY2023-24.xml    1,534 vouchers
+  3-Vouchers-FY2024-25.xml    1,764 vouchers
+  4-Vouchers-FY2025-26.xml    1,642 vouchers
+  Expected-Figures.xlsx       what Tally should show after the import: Trial Balance, Profit & Loss,
+                              Balance Sheet and Stock Summary for each year, and the voucher count by type
+
+  Voucher types: Sales and Purchase (item invoices with GST, local and interstate), Receipt, Payment,
+  Contra, Journal, Credit Note, Debit Note.
+  Includes: bill-wise receipts and payments, cash discount, rent with TDS 194-I, transporter with TDS 194C,
+  CA fees with TDS 194J, monthly GST payment with IGST set-off, salary with professional tax and staff
+  advance, term loan and car loan EMIs, cash credit account, fixed deposit interest with TDS, depreciation,
+  prepaid insurance, audit fee and income-tax provisions, fixed asset purchases, director's loan.
+
+
+STEP 1 - CREATE THE COMPANY (TallyPrime)
+  1. Alt+K (Company) > Create.
+       Company name ................ Demo Pumps & Spares Pvt Ltd
+       State ....................... Gujarat
+       Financial year beginning .... 1-4-2023
+       Books beginning from ........ 1-4-2023
+     Save it (Ctrl+A).
+  2. F11 (Company Features), set to Yes:
+       Maintain Inventory, Integrate Accounts with Inventory, Enable Bill-wise entry,
+       Enable Goods and Services Tax (GST).
+     GST details: State Gujarat, Registration type Regular, GSTIN/UIN 24AAKCD4821M1ZH (a demo number),
+     Applicable from 1-4-2023. Save.
+
+STEP 2 - IMPORT THE MASTERS
+  Gateway of Tally > Import > Masters
+    File path: the full path of 1-Masters.xml (for example C:\TallyDemo\1-Masters.xml)
+    Behaviour of import if master already exists: Modify with New Data
+  Press Enter / Ctrl+A to import. Expected: 87 ledgers created and 1 altered (Cash), 14 stock items,
+  6 stock groups, 3 units.
+
+STEP 3 - IMPORT THE VOUCHERS, ONE YEAR AT A TIME, IN THIS ORDER
+  Gateway of Tally > Import > Transactions
+    2-Vouchers-FY2023-24.xml, then 3-Vouchers-FY2024-25.xml, then 4-Vouchers-FY2025-26.xml
+  Import each file only once (a second import adds the vouchers again).
+
+STEP 4 - CHECK
+  Alt+F2 (Period) 1-4-2023 to 31-3-2024, then Display Trial Balance, Profit & Loss and Balance Sheet;
+  compare with Expected-Figures.xlsx. Repeat for 2024-25 and 2025-26.
+  Every ledger figure should match exactly. Closing stock (and so the profit) can differ slightly if
+  Tally values stock by a different method; the sheet uses average cost.
+
+IF SOMETHING GOES WRONG
+  Tally shows how many entries had errors and writes the reasons to the file tally.imp in Tally's folder.
+  Send a screenshot of the import result and that file.
+  If Tally says "Voucher type 'Credit Note' (or 'Debit Note') does not exist", turn on Debit/Credit Notes in
+  F11 (older releases) and import that year again.
+
+USE WITH THE BALANTRO TALLY CONNECTOR
+  See TESTING.md: this company is the one to pull from and push the demo entries into (never a live company).

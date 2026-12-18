@@ -1,0 +1,48 @@
+Balantro Tally Connector 1.7.19 tests 2026-12-16 13:10
+U: lookup and XML unit tests (no Tally). E: simulated Tally (mocktally17) on port 9314 + in-memory store. Not real TallyPrime / SQL Server.
+
+PASS U1  Exact name: found, sent unchanged
+PASS U2a  Case only (exact apart from case): found as before 1.7.19, name sent as given
+PASS U2b  'Sales 18%' -> Tally 'SALES  18%' (case AND two spaces): found, Tally's name is sent   [SALES  18%]
+PASS U3a  Leading / trailing spaces: found (exact path)
+PASS U3b  Non-breaking space inside the name: found, Tally's name sent
+PASS U3c  Tab and zero-width space: found
+PASS U4a  Alias (exact apart from case): found
+PASS U4b  Alias with a space: found; the ledger's PRIMARY name is sent   [SALES  18%]
+PASS U5  Missing ledger: not found, no problem text (caller keeps 'does not exist')
+PASS U6a  Two similar ledgers 'Discount 5%' / 'Discount  5%': the exact one is used
+PASS U6b  ... and the other exact one
+PASS U6c  Neither exact, both match without spaces: NOT resolved, both named in the problem   [Ledger 'discount   5%' is not in Tally with exactly this name, and 2 different Tally ledgers match it when upper / lower case and spaces are ignored: 'Discount 5%', 'Discount  5%'. None is chosen; correct the ledger name on the website.]
+PASS U6d  Similar but different names stay apart: 'Sales 18 % Export' -> 'Sales 18% Export', not 'SALES  18%'
+PASS U6e  A different character is never ignored: 'Sales 18%-Export' is not found
+PASS U7  Lookups are per company: 'Export Sales' found in the other company only
+PASS U8  Ledger() (used by the bank / contra checks, ledger push, confirm) also finds the spacing variant
+PASS U9  ShowSpaces makes two spaces visible   [SALES··18%]
+PASS U10  XML: NAME="SALES  18%" keeps its two spaces and resolves; a LEDGER without a name is skipped; spaces at the ends are trimmed   [SALES  18% | S 18 | Round Off]
+PASS U11  XML: an empty answer is an error (never an empty ledger list that would make every ledger 'missing' silently)
+PASS U12  XML: a cut-off answer never yields a different ledger: only names actually present can match
+PASS E0  Setup: Tally has 'SALES  18%' (two spaces), 'Discount 5%' and 'Discount  5%'; the other company has 'Export  Sales'   [<RESPONSE><CREATED>3</CREATED><ALTERED>0</ALTERED><DELETED>0</DELETED><LASTVCHID>0</LASTVCHID><LASTMID>0</LASTMID><COMBINED>0</COMBINED><IGNORED>0</IGNORED><ERR]
+     Sales synced=5, Sales failed=3, Purchase synced=1, Credit Notes synced=1, Debit Notes synced=1 | errors: Journal (JV): The given key 'JV' was not present in the dictionary. / Bank (Payment / Receipt / Contra): The given key 'BNK' was not present in the dictionary.
+PASS E1  Sales (standard GST) with 'Sales 18%': Synced; Tally got the line on its own ledger 'SALES  18%' (10,000 Cr), CGST / SGST 900, party 11,800 Dr   [ 'Patel & Sons' -11800.00, 'SALES  18%' 10000.00, 'SGST' 900.00, 'cgst' 900.00]
+PASS E2  Sales rate-wise GST, two rows 'Sales\u00A018%' (non-breaking space): ONE line 'SALES  18%' 15,000 (1.7.18 grouping kept), ONE CGST / SGST 1,350   [ 'Mehta Textiles' -17700.00, 'SALES  18%' 15000.00, 'SGST' 1350.00, 'CGST' 1350.00]
+PASS E3  Sales With Item, items' ledger 'SALES 18%': Synced, party 3,540 Dr, GST 270 + 270   [ 'Joshi Brothers' -3540.00, 'SGST' 270.00, 'CGST' 270.00]
+PASS E4  A ledger that does not exist: Failed with the same message as before ('Ledger 'Sales 28%' does not exist in Tally.'), nothing sent   [Ledger 'Sales 28%' does not exist in Tally.]
+PASS E5  Ambiguous ('Discount   5%' vs Tally 'Discount 5%' and 'Discount  5%'): Failed, both named, nothing sent, nothing chosen   [Ledger 'Discount   5%' is not in Tally with exactly this name, and 2 different Tally ledgers match it when upper / lower case and spaces are ignored: 'Discount 5%', 'Discount  5%'. None is chosen; correct the ledger name on the website.]
+PASS E6  Ledger of another company ('Export  Sales' only in the other company): Failed 'does not exist', never taken from the other company   [Ledger 'Export Sales' does not exist in Tally.]
+PASS E7  Party 'Patel  &  Sons' -> Tally party 'Patel & Sons' (party line and PARTYLEDGERNAME use Tally's name)   [ 'Patel & Sons' -1180.00, 'Sales GST 18%' 1000.00, 'SGST' 90.00, 'CGST' 90.00]
+PASS E8  Exact names (before-1.7.19 behaviour): Synced, sent exactly as before   ['Ambika Steel' -2360.00, 'Sales GST 18%' 2000.00, 'SGST' 180.00, 'CGST' 180.00]
+PASS E9  Purchase 'purchase  gst  18%' -> 'Purchase GST 18%' 10,000 Dr; 'igst' (case only, sent as given) 1,800 Dr; party 11,800 Cr   [ 'Tata Steel Ltd' 11800.00, 'Purchase GST 18%' -10000.00, 'igst' -1800.00]
+PASS E10  Credit Note 'Sales 18%' -> 'SALES  18%' 1,000 Dr, party 1,180 Cr   [ 'Patel & Sons' 1180.00, 'SALES  18%' -1000.00, 'SGST' -90.00, 'CGST' -90.00]
+PASS E11  Debit Note 'PURCHASE GST 18%' (case only): sent as given, as before 1.7.19 (Tally ignores case); 1,000 Cr, party 1,180 Dr   [ 'Tata Steel Ltd' -1180.00, 'PURCHASE GST 18%' 1000.00, 'SGST' 90.00, 'CGST' 90.00]
+PASS E12  Ledger push of the website ledger 'Sales 18%': reported as already in Tally ('SALES  18%'); NO second ledger created   [sync_error= tally_guid=a1b2c3d4-l46 ledgers like it=1]
+PASS E13  No ledger was created in Tally by the voucher pushes (ledger count unchanged)   [49 -> 49]
+PASS L1  Log: the resolution is written ONCE per name, with company, GUID, group and the spaces shown   [1: 13:10:19  Ledger lookup: 'Sales 18%' from Balantro (Sales·18%) is the ledger 'SALES  18%' (SALES··18%) in Tally company "Shah Traders Pvt Ltd", GUID a1b2c3d4-l46, master id 13097, group 'Sales Accounts'. The names differ only in upper / lower case or spaces; the entry is sent to Tally with Tally's name.]
+PASS L2  Log: a missing ledger is written once, with the company and how many names were read   [13:10:19  Ledger lookup: 'Sales 28%' (spaces shown as ·: Sales·28%) is not a ledger name or alias in Tally company "Shah Traders Pvt Ltd" (49 ledger names and aliases read from Tally), also not when upper / lower case and spaces are ignored.]
+PASS L3  Log: the ambiguous name is written once   [13:10:19  Ledger lookup: 'Discount   5%' in Tally company "Shah Traders Pvt Ltd": Ledger 'Discount   5%' is not in Tally with exactly this name, and 2 different Tally ledgers match it when upper / lower case and spaces are ignored: 'Discount 5%', 'Discount  5%'. None is chosen; correct the ledger name on the website.]
+PASS L4  Log: no password / connection string
+     13:10:19  Ledger lookup: 'Sales 18%' from Balantro (Sales·18%) is the ledger 'SALES  18%' (SALES··18%) in Tally company "Shah Traders Pvt Ltd", GUID a1b2c3d4-l46, master id 13097, group 'Sales Accounts'. The names differ only in upper / lower case or spaces; the entry is sent to Tally with Tally's name.
+     13:10:19  Ledger lookup: 'Sales 28%' (spaces shown as ·: Sales·28%) is not a ledger name or alias in Tally company "Shah Traders Pvt Ltd" (49 ledger names and aliases read from Tally), also not when upper / lower case and spaces are ignored.
+     13:10:19  Ledger lookup: 'Discount   5%' in Tally company "Shah Traders Pvt Ltd": Ledger 'Discount   5%' is not in Tally with exactly this name, and 2 different Tally ledgers match it when upper / lower case and spaces are ignored: 'Discount 5%', 'Discount  5%'. None is chosen; correct the ledger name on the website.
+
+RESULT: 38 passed, 0 failed
+

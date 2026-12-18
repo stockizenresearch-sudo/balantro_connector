@@ -1,0 +1,145 @@
+== T11 Version 1.3 fast pull compared with the 1.2 way (simulated Tally on port 9400, state folder /tmp/btc-state-test-98be30dd2ae64fa795af181843276d28)
+     log: 13:14:27  Deleted check: 60 vouchers in Tally for 2023-2024, 0 removed
+     log: 13:14:27  Saved state for the next run (60 vouchers known)
+     log: 13:14:27  Deleted check: 60 vouchers in Tally for 2024-2025, 0 removed
+     log: 13:14:27  Saved state for the next run (60 vouchers known)
+     log: 13:14:27  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:27  Daily stock 2024-2025: every day is worked out again (no saved state of a complete run on this computer)
+     log: 13:14:27  Pull daily stock 2024-2025: Done - Days asked from Tally: 55, Days checked against Tally: 3, Days saved: 366
+PASS T11.1  First 1.3 pull of 2024-2025 (no saved state yet): VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [624 rows compared; 58 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=60, Voucher lines saved=215, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=55, Days checked against Tally=3, Days saved=366]
+     log: 13:14:28  Deleted check: Tally has 60 vouchers in 2024-2025, the same as known (60 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:28  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:28  Daily stock 2024-2025: no voucher changed since the last run
+     log: 13:14:28  Pull daily stock 2024-2025: Done - Days asked from Tally: 0, Days checked against Tally: 3, Days saved: 0
+PASS T11.2  Nothing changed in Tally: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [624 rows compared; 3 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances kept (unchanged)=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=0, Days checked against Tally=3, Days saved=0]
+     mock: edited a1b2c3d4-000000a1 2024-12-10 Sales GST GT/35 (+1 Flange 2in)
+     log: 13:14:29  Deleted check: Tally has 60 vouchers in 2024-2025, the same as known (60 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:29  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:29  Daily stock 2024-2025: changes from 10-12-2024 (2 voucher date(s))
+     log: 13:14:29  Pull daily stock 2024-2025: Done - Days asked from Tally: 17, Days checked against Tally: 3, Days saved: 112
+PASS T11.3  Older sales invoice edited (+1 unit): VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [624 rows compared; 20 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=1, Voucher lines saved=6, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=4, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=17, Days checked against Tally=3, Days saved=112]
+     mock: deleted a1b2c3d4-0000008f 2024-09-01 Payment 29
+     log: 13:14:29  Deleted check: counts differ (Tally 59, known 60, stored 60/60) - full check
+     log: 13:14:30  Deleted check: 59 vouchers in Tally for 2024-2025, 1 removed
+     log: 13:14:30  Saved state for the next run (59 vouchers known)
+     log: 13:14:30  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:30  Daily stock: voucher count differs (Tally 59) - whole voucher list of the year compared
+     log: 13:14:30  Daily stock 2024-2025: changes from 01-09-2024 (1 voucher date(s))
+     log: 13:14:30  Pull daily stock 2024-2025: Done - Days asked from Tally: 32, Days checked against Tally: 3, Days saved: 0
+PASS T11.4  Older voucher deleted (Tally's AltVchId does not change): VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [622 rows compared; 35 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances kept (unchanged)=43, Vouchers removed (deleted in Tally)=1, Ledger balances saved=43, Running balances updated (ledgers)=2, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=32, Days checked against Tally=3, Days saved=0]
+     mock: deleted a1b2c3d4-0000007e 2024-05-20, added a1b2c3d4-0000011c 2024-11-20 Sales
+     log: 13:14:30  Deleted check: counts differ (Tally 59, known 60, stored 60/60) - full check
+     log: 13:14:30  Deleted check: 59 vouchers in Tally for 2024-2025, 1 removed
+     log: 13:14:30  Saved state for the next run (59 vouchers known)
+     log: 13:14:30  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:30  Daily stock: voucher count differs (Tally 59) - whole voucher list of the year compared
+     log: 13:14:30  Daily stock 2024-2025: changes from 20-05-2024 (2 voucher date(s))
+     log: 13:14:30  Pull daily stock 2024-2025: Done - Days asked from Tally: 47, Days checked against Tally: 3, Days saved: 132
+PASS T11.5  One voucher deleted and one added: the voucher count stays the same: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [626 rows compared; 50 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=1, Voucher lines saved=6, Vouchers removed (deleted in Tally)=1, Running balances updated (ledgers)=6, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=47, Days checked against Tally=3, Days saved=132]
+     mock: moved a1b2c3d4-0000009d Sales GST from 2024-11-20 to 2024-04-03
+     log: 13:14:31  Deleted check: Tally has 59 vouchers in 2024-2025, the same as known (59 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:31  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:31  Daily stock 2024-2025: changes from 03-04-2024 (2 voucher date(s))
+     log: 13:14:31  Pull daily stock 2024-2025: Done - Days asked from Tally: 52, Days checked against Tally: 3, Days saved: 231
+PASS T11.6  Voucher moved to an earlier date: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [626 rows compared; 55 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=1, Voucher lines saved=6, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=4, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=52, Days checked against Tally=3, Days saved=231]
+     mock: item MS Pipe 1in opening value now 2000000
+     log: 13:14:31  Deleted check: Tally has 59 vouchers in 2024-2025, the same as known (59 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:31  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:32  Daily stock 2024-2025: every day is worked out again (stock items, units or godowns were changed in Tally)
+     log: 13:14:32  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 366
+FAIL T11.7  Stock item master changed (opening value): VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|566958.00), 1.2 only: 1 (OPCL a1b2c3d4-l3|104071.00|566958.00), duplicates 0/0 | 626 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 104071.00 (difference -4600.00)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=366]
+     log: 13:14:32  Deleted check: Tally has 59 vouchers in 2024-2025, the same as known (59 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:32  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:32  Daily stock 2024-2025: every day is worked out again (the DailyStock rows differ from what this computer saved last time)
+     log: 13:14:32  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 1
+FAIL T11.8  A DailyStock row changed in the database outside the connector: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|566958.00), 1.2 only: 1 (OPCL a1b2c3d4-l3|104071.00|566958.00), duplicates 0/0 | 626 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 104071.00 (difference -4600.00)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=1]
+     log: 13:14:33  Deleted check: Tally has 59 vouchers in 2024-2025, the same as known (59 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:33  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:33  Daily stock 2024-2025: every day is worked out again (the DailyStock rows differ from what this computer saved last time)
+     log: 13:14:33  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 1
+FAIL T11.9  A DailyStock row deleted in the database: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|566958.00), 1.2 only: 1 (OPCL a1b2c3d4-l3|104071.00|566958.00), duplicates 0/0 | 626 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 104071.00 (difference -4600.00)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=1]
+     log: 13:14:33  Deleted check: 59 vouchers in Tally for 2024-2025, 0 removed
+     log: 13:14:33  Saved state for the next run (59 vouchers known)
+     log: 13:14:33  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:33  Daily stock 2024-2025: every day is worked out again (no saved state of a complete run on this computer)
+     log: 13:14:34  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 0
+FAIL T11.10  Saved state files damaged: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|566958.00), 1.2 only: 1 (OPCL a1b2c3d4-l3|104071.00|566958.00), duplicates 0/0 | 626 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 104071.00 (difference -4600.00)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=0]
+     mock: item changed without a new AlterID
+     log: 13:14:34  Deleted check: Tally has 59 vouchers in 2024-2025, the same as known (59 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:34  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:34  Daily stock 2024-2025: no voucher changed since the last run
+     log: 13:14:35  Warning: Daily stock check: 30-06-2024 is 131931.67 in Tally, not 134515.00. Every day of 2024-2025 is asked from Tally again.
+     log: 13:14:35  Pull daily stock 2024-2025: Done - Days asked from Tally: 0, Days checked against Tally: 3, Days saved: 366. 1 warning(s)
+PASS T11.11  Tally changed in a way no AlterID shows (simulated): the daily stock sample check finds it and every day is asked again: DailyStock identical to a fresh 1.2-way pull   [366 rows compared; 367 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 95404.34 (difference -13266.66)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=0, Days checked against Tally=3, Days saved=366 | warnings: Daily stock check: 30-06-2024 is 131931.67 in Tally, not 134515.00. Every day of 2024-2025 is asked from Tally again.]
+     log: 13:14:35  Deleted check: 59 vouchers in Tally for 2024-2025, 0 removed
+     log: 13:14:35  Saved state for the next run (59 vouchers known)
+     log: 13:14:35  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:35  Daily stock 2024-2025: every day is worked out again (the regular full check (every 0 hours))
+     log: 13:14:35  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 0
+FAIL T11.11b  ...and when the regular full check is due (DeletedCheckFullEveryHours) everything is read again: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|564541.33), 1.2 only: 1 (OPCL a1b2c3d4-l3|95404.34|564541.33), duplicates 0/0 | 626 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 95404.34 (difference -13266.66)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=0]
+     log: 13:14:36  Deleted check: 59 vouchers in Tally for 2024-2025, 0 removed
+     log: 13:14:36  Saved state for the next run (59 vouchers known)
+     log: 13:14:36  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:36  Pull daily stock 2024-2025: Done - Days saved: 366
+FAIL T11.12  Settings ForceFullCheck (screen: Full check): VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|564541.33), 1.2 only: 1 (OPCL a1b2c3d4-l3|95404.34|564541.33), duplicates 0/0 | 626 rows compared; 366 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 95404.34 (difference -13266.66)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days saved=366]
+     mock: edited a1b2c3d4-00000041 Payment 14
+     log: 13:14:36  Deleted check: 60 vouchers in Tally for 2023-2024, 0 removed
+     log: 13:14:36  Saved state for the next run (60 vouchers known)
+     log: 13:14:36  Deleted check: 60 vouchers in Tally for 2025-2026, 0 removed
+     log: 13:14:36  Saved state for the next run (60 vouchers known)
+     log: 13:14:36  Deleted check: Tally has 59 vouchers in 2024-2025, the same as known (59 stored) - none deleted. Full check at least every 24 h (last 16-12 13:14).
+     log: 13:14:36  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:36  Daily stock 2024-2025: every day is worked out again (no saved state of a complete run on this computer)
+     log: 13:14:37  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 0
+FAIL T11.13  A voucher of any year edited (random), all years pulled again: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|564541.33), 1.2 only: 1 (OPCL a1b2c3d4-l3|95404.34|564541.33), duplicates 0/0 | 626 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers saved=0, Voucher lines saved=0, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 95404.34 (difference -13266.66)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=0]
+     mock: deleted a1b2c3d4-0000009b 2024-11-20 Sales GST GT/32
+     log: 13:14:37  Deleted check: counts differ (Tally 58, known 59, stored 59/59) - full check
+     log: 13:14:37  Deleted check: 58 vouchers in Tally for 2024-2025, 1 removed
+     log: 13:14:37  Saved state for the next run (58 vouchers known)
+     log: 13:14:37  Daily stock: voucher count differs (Tally 58) - whole voucher list of the year compared
+     log: 13:14:37  Daily stock 2024-2025: changes from 20-11-2024 (1 voucher date(s))
+FAIL T11.14  Pull All after a delete: identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|564541.33), 1.2 only: 1 (OPCL a1b2c3d4-l3|95404.34|564541.33), duplicates 0/0 Stock items added=0, Stock items changed=1, Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=1, Running balances updated (ledgers)=4, Ledgers matching Tally=42, Ledgers not matching Tally=0, Days asked from Tally=21, Days checked against Tally=3, Days saved=132 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 95404.34 (difference -13266.66)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches.]
+== T12 Tally that does not answer the voucher count (port 9401, -no-count)
+     log: 13:14:38  Deleted check: 60 vouchers in Tally for 2023-2024, 0 removed
+     log: 13:14:38  Saved state for the next run (60 vouchers known)
+     log: 13:14:38  Deleted check: 60 vouchers in Tally for 2024-2025, 0 removed
+     log: 13:14:38  Saved state for the next run (60 vouchers known)
+     log: 13:14:38  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:38  Daily stock 2024-2025: every day is worked out again (the DailyStock rows differ from what this computer saved last time)
+     log: 13:14:38  Pull daily stock 2024-2025: Done - Days asked from Tally: 55, Days checked against Tally: 3, Days saved: 366
+PASS T12.1  First pull: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [624 rows compared; 58 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=60, Voucher lines saved=215, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=55, Days checked against Tally=3, Days saved=366]
+     mock: deleted a1b2c3d4-000000b0 2025-02-06 Journal 6
+     log: 13:14:38  Deleted check: counts differ (Tally ?, known 60, stored 60/60) - full check
+     log: 13:14:38  Deleted check: 59 vouchers in Tally for 2024-2025, 1 removed
+     log: 13:14:38  Saved state for the next run (59 vouchers known)
+     log: 13:14:38  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:38  Daily stock: voucher count differs (Tally ?) - whole voucher list of the year compared
+     log: 13:14:38  Daily stock 2024-2025: changes from 06-02-2025 (1 voucher date(s))
+     log: 13:14:38  Pull daily stock 2024-2025: Done - Days asked from Tally: 4, Days checked against Tally: 3, Days saved: 0
+PASS T12.2  Older voucher deleted, no count available: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [622 rows compared; 7 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers removed (deleted in Tally)=1, Running balances updated (ledgers)=2, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=4, Days checked against Tally=3, Days saved=0]
+     mock: deleted a1b2c3d4-00000081 2024-06-06, added a1b2c3d4-0000011b 2024-11-20 Sales
+     log: 13:14:39  Deleted check: counts differ (Tally ?, known 60, stored 60/60) - full check
+     log: 13:14:39  Deleted check: 59 vouchers in Tally for 2024-2025, 1 removed
+     log: 13:14:39  Saved state for the next run (59 vouchers known)
+     log: 13:14:39  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:39  Daily stock: voucher count differs (Tally ?) - whole voucher list of the year compared
+     log: 13:14:39  Daily stock 2024-2025: changes from 06-06-2024 (2 voucher date(s))
+     log: 13:14:39  Pull daily stock 2024-2025: Done - Days asked from Tally: 45, Days checked against Tally: 3, Days saved: 132
+PASS T12.3  Delete + add, no count available: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [624 rows compared; 48 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=1, Voucher lines saved=4, Vouchers removed (deleted in Tally)=1, Running balances updated (ledgers)=6, Ledgers matching Tally=42, Ledgers not matching Tally=0 || Days asked from Tally=45, Days checked against Tally=3, Days saved=132]
+== T13 Options kept from 1.2
+     log: 13:14:39  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:40  Pull daily stock 2024-2025: Done - Days saved: 366
+PASS T13.1  DailyStockMode = EveryDay asks Tally for every day (as 1.2)   [366 requests]
+     log: 13:14:40  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:40  Pull daily stock 2024-2025: Done - Days saved: 31
+PASS T13.2  'Daily stock only from' a date asks every day from that date (as 1.2)   [31 requests]
+FAIL T13.3  ...and the rows are still identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|564541.33), 1.2 only: 1 (OPCL a1b2c3d4-l3|95404.34|564541.33), duplicates 0/0]
+     log: 13:14:40  Deleted check: 58 vouchers in Tally for 2024-2025, 0 removed
+     log: 13:14:40  Saved state for the next run (58 vouchers known)
+     log: 13:14:40  ---- Pull daily stock 2024-2025 ----
+     log: 13:14:40  Daily stock 2024-2025: every day is worked out again (no saved state of a complete run on this computer)
+     log: 13:14:40  Pull daily stock 2024-2025: Done - Days asked from Tally: 54, Days checked against Tally: 3, Days saved: 0
+FAIL T13.4  Fast run after a 'from date' run: VchHistory, LedgerOpClBalance and DailyStock identical to a fresh 1.2-way pull   [1.3 only: 1 (OPCL a1b2c3d4-l3|108671.00|564541.33), 1.2 only: 1 (OPCL a1b2c3d4-l3|95404.34|564541.33), duplicates 0/0 | 622 rows compared; 57 Stock Summary requests (1.2: 366); Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=1, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0 | warnings: 1 opening balance(s) of 2024-2025 already saved in Balantro differ from what Tally gives now (first: Profit & Loss A/c: saved 108671.00, Tally now 95404.34 (difference -13266.66)). They were NOT changed. Check them (Issues: Opening / Held) and confirm on the screen to save Tally's values. Until then "Check against Tally" shows these ledgers as mismatches. || Days asked from Tally=54, Days checked against Tally=3, Days saved=0]
+
+RESULT: 12 passed, 10 failed
+

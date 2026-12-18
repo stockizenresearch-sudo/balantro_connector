@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>7.3</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0649;CS0168;CS0219;CS0414;CS8632;SYSLIB0014;SYSLIB0021;CA1416</NoWarn>
+    <SrcRoot Condition="'$(SrcRoot)'==''">..\..\Source</SrcRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SrcRoot)/BalantroTallyConnector/Engine/**/*.cs" />
+    <Compile Include="$(SrcRoot)/BalantroTallyConnector/Sync/**/*.cs" />
+    <Compile Include="$(SrcRoot)/BalantroTallyConnector/Store/**/*.cs" Exclude="$(SrcRoot)/BalantroTallyConnector/Store/SqlStore*.cs" />
+    <Compile Include="$(SrcRoot)/BalantroTallyConnector/Auth/**/*.cs" />
+    <Compile Include="$(SrcRoot)/tests-mock/Memory*.cs;$(SrcRoot)/tests-mock/TestRunner.cs;$(SrcRoot)/tests-mock/Bench.cs;$(SrcRoot)/tests-mock/Test13.cs;$(SrcRoot)/tests-mock/Test14.cs;$(SrcRoot)/tests-mock/Test171.cs;$(SrcRoot)/tests-mock/Test1714.cs;$(SrcRoot)/tests-mock/Test1716.cs;$(SrcRoot)/tests-mock/Test1717.cs;$(SrcRoot)/tests-mock/Test1718.cs;$(SrcRoot)/tests-mock/Test1719.cs" />
+    <Compile Include="Program.cs;SqlStoreStub.cs" />
+  </ItemGroup>
+</Project>

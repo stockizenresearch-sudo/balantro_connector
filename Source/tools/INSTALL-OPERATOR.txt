@@ -1,0 +1,29 @@
+BALANTRO TALLY CONNECTOR - INSTALLATION ON AN OPERATOR PC (version 1.7.11)
+=========================================================================
+
+You need: Windows 10 or 11 (includes .NET Framework 4.8), TallyPrime on this PC, and the office
+network / VPN that your administrator has set up for Balantro.
+
+1. INSTALL
+   - Unzip the ZIP you received into  C:\BalantroConnector
+     (the folder then contains BalantroTallyConnector.exe and BalantroTallyConnector.exe.config).
+   - Do not rename the files. Do not start the program from inside the ZIP.
+   - Optional: right-click BalantroTallyConnector.exe > Send to > Desktop (create shortcut).
+
+2. START AND LOG IN
+   - Start BalantroTallyConnector.exe and log in with your Balantro e-mail and password.
+   - The first time on this PC you see "Setting up the connection to the Balantro database
+     for this computer..." for a few seconds. This is automatic - you do not enter anything.
+   - The Connector window opens.
+
+3. EVERY DAY
+   - Start the Connector and log in. That is all.
+
+IF SOMETHING GOES WRONG
+   - A message says the Connector "could not be set up" or the database "cannot be reached":
+     check the VPN / network connection and click Retry.
+   - If it keeps failing, click Exit and send the text of the message to your administrator.
+     (Typical reasons: this PC's internet address is not allowed yet, or this PC is waiting for
+     approval.)
+   - You never need to enter a server name, database name, SQL login or password.
+   - Never copy files from another PC's C:\ProgramData\BalantroConnector folder.

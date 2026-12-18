@@ -1,0 +1,10 @@
+PASS T14.1  Discount 10%: item amount 4,320 (12 x 400 less 10%) and Discount 10 on the item line   [err='' amount=4320 discount=10]
+PASS T14.2  Other Charges: Freight Inward 500 as its own ledger line on the sales side   [amount=500]
+PASS T14.3  Debit and credit totals match (party 5,688 = items + charges + CGST + SGST + round-off)   [sum=0.0]
+PASS T14.4  A total that does not match the lines is refused before Tally (same check as before)   [Debit and credit do not match: the amounts add up to -12.00 instead of 0 (debit is negative, credit positive).]
+PASS T14.5  Without the new columns: same as 1.3.1 (amount = qty x rate, no discount)   [err='' amount=4800]
+PASS T14.6  XML: item line has <DISCOUNT>10</DISCOUNT> and amount 4320
+PASS T14.7  XML: Freight Inward ledger line with amount 500
+FAIL T14.6  XML preview against the simulated Tally   [Could not find a part of the path '/tmp/claude-0/bc/t14-voucher.xml'.]
+RESULT: 7 passed, 1 failed
+

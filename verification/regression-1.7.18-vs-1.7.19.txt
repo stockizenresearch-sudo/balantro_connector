@@ -1,0 +1,9 @@
+Test13      1.7.18 RESULT: 12 passed, 10 failed 1.7.19 RESULT: 12 passed, 10 failed identical check by check
+Test13edu   1.7.18 RESULT: 12 passed, 10 failed 1.7.19 RESULT: 12 passed, 10 failed identical check by check
+Test14      1.7.18 RESULT: 7 passed, 1 failed   1.7.19 RESULT: 7 passed, 1 failed   identical check by check
+Test171     1.7.18 RESULT: 65 passed, 0 failed  1.7.19 RESULT: 65 passed, 0 failed  identical check by check
+Test1714    1.7.18 RESULT: 37 passed, 0 failed  1.7.19 RESULT: 37 passed, 0 failed  identical check by check
+Test1716    1.7.18 RESULT: 31 passed, 2 failed  1.7.19 RESULT: 31 passed, 2 failed  identical check by check
+Test1717    1.7.18 RESULT: 26 passed, 0 failed  1.7.19 RESULT: 26 passed, 0 failed  identical check by check
+Test1718    1.7.18 RESULT: 10 passed, 0 failed  1.7.19 RESULT: 10 passed, 0 failed  identical check by check
+TestRunner  1.7.18 RESULT: 80 passed, 18 failed 1.7.19 RESULT: 80 passed, 18 failed identical check by check

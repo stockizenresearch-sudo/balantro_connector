@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8A1F2C3D-4B5E-4F60-9A71-B2C3D4E5F601}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>BalantroConnector</RootNamespace>
+    <AssemblyName>BalantroTallyConnector</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>5</LangVersion>
+    <StartupObject>BalantroConnector.App.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\AdminAccess.cs" />
+    <Compile Include="App\AppConfig.cs" />
+    <Compile Include="App\ConnectorSetup.cs" />
+    <Compile Include="App\DbProvisioning.cs" />
+    <Compile Include="App\FileLog.cs" />
+    <Compile Include="App\IdleTracker.cs" />
+    <Compile Include="App\Headless.cs" />
+    <Compile Include="App\LocalDbConfig.cs" />
+    <Compile Include="App\Program.cs" />
+    <Compile Include="App\ServiceLogin.cs" />
+    <Compile Include="App\Settings.cs" />
+    <Compile Include="App\SqlHelp.cs" />
+    <Compile Include="Auth\AuthService.cs" />
+    <Compile Include="Auth\MiniJson.cs" />
+    <Compile Include="Engine\Core\TallyXml.cs" />
+    <Compile Include="Engine\Core\Util.cs" />
+    <Compile Include="Engine\Data\SyncPoint.cs" />
+    <Compile Include="Engine\Data\TallySchema.cs" />
+    <Compile Include="Engine\Pull\DeletedCheck.cs" />
+    <Compile Include="Engine\Pull\MasterPull.cs" />
+    <Compile Include="Engine\Pull\OtherPull.cs" />
+    <Compile Include="Engine\Pull\VoucherPull.cs" />
+    <Compile Include="Engine\Push\ConfirmPush.cs" />
+    <Compile Include="Engine\Push\GstStates.cs" />
+    <Compile Include="Engine\Push\LedgerPush.cs" />
+    <Compile Include="Engine\Push\TallyLookups.cs" />
+    <Compile Include="Engine\Push\VoucherPush.cs" />
+    <Compile Include="Engine\TallySyncService.cs" />
+    <Compile Include="Engine\Tally\TallyClient.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Store\IStore.cs" />
+    <Compile Include="Store\CompanyModels.cs" />
+    <Compile Include="Store\Models.cs" />
+    <Compile Include="Store\PushHistoryModels.cs" />
+    <Compile Include="Store\FailedRefreshModels.cs" />
+    <Compile Include="Store\ReconcileModels.cs" />
+    <Compile Include="Store\SqlStore.cs" />
+    <Compile Include="Store\SqlStore.Companies.cs" />
+    <Compile Include="Store\SqlStore.PushHistory.cs" />
+    <Compile Include="Store\SqlStore.FailedRefresh.cs" />
+    <Compile Include="Store\SqlStore.Reconcile.cs" />
+    <Compile Include="Sync\FailedRefresh.cs" />
+    <Compile Include="Sync\ConfirmSync.cs" />
+    <Compile Include="Sync\LedgerCheck.cs" />
+    <Compile Include="Sync\NonAccountingVouchers.cs" />
+    <Compile Include="Sync\NonAccountingProofSync.cs" />
+    <Compile Include="Sync\CompanyGuard.cs" />
+    <Compile Include="Sync\CompanyIdentity.cs" />
+    <Compile Include="Sync\Connector.cs" />
+    <Compile Include="Sync\DeleteConfirm.cs" />
+    <Compile Include="Sync\PushSync.cs" />
+    <Compile Include="Sync\Reconcile.cs" />
+    <Compile Include="Sync\StockSync.cs" />
+    <Compile Include="Sync\SyncState.cs" />
+    <Compile Include="Sync\VoucherSync.cs" />
+    <Compile Include="Sync\YearDelete.cs" />
+    <Compile Include="UI\DbStartupCheck.cs" />
+    <Compile Include="UI\IdleWatch.cs" />
+    <Compile Include="UI\DbSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\MainForm.Layout.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\MaintenanceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Theme.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

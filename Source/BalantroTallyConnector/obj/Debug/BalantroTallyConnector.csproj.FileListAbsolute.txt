@@ -1,0 +1,14 @@
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\bin\Debug\BalantroTallyConnector.exe.config
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\bin\Debug\BalantroTallyConnector.exe
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\bin\Debug\BalantroTallyConnector.pdb
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.csproj.AssemblyReference.cache
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.exe
+C:\Users\ADMIN\Downloads\Balantro-Tally-Connector-1.7.19\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.pdb
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\bin\Debug\BalantroTallyConnector.exe.config
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\bin\Debug\BalantroTallyConnector.exe
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\bin\Debug\BalantroTallyConnector.pdb
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.csproj.AssemblyReference.cache
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.csproj.CoreCompileInputs.cache
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.exe
+D:\xampp\htdocs\Balantro-Tally-Connector-1.7.19\Source\BalantroTallyConnector\obj\Debug\BalantroTallyConnector.pdb

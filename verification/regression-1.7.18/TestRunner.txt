@@ -1,0 +1,134 @@
+== T0 Login (simulated Balantro login API /api/v1/emp_sign_in)
+PASS T0.1  Data Entry Operator logs in through the API   [Test DataEntryOperator <deo@demo.test> (DataEntryOperator, user id 501), until 15:43 UTC]
+PASS T0.2  Wrong password is refused with the API's message   [Invalid email or password]
+PASS T0.3  A Manager (accepted by the API) is refused by the connector: Data Entry Operators only   [Only DataEntryOperator users can use the connector. You are logged in as 'Manager'.]
+PASS T0.4  IP not whitelisted: the API's message is shown   [Access denied. Your IP address is not whitelisted.]
+PASS T0.5  A password with quotes and backslashes is sent correctly (JSON escaped; the old code broke here)
+PASS T0.6  Empty email or password is not sent   [Enter your email and password.]
+PASS T0.7  Login server unreachable: clear message   [Cannot reach the login server (http://localhost:9555/api/v1/emp_sign_in): Connection refused 127.0.0.1:9555 (localhost:9555) Check the internet connection and LoginApiUrl.]
+PASS T0.8  No login, no connector   [Log in first.]
+PASS T0.9  Expired login: Tally is not even asked for its companies   [Your login has expired (16-12-2026 13:13). Log in again.]
+PASS T0.10  Expired login: Pull Masters, Pull Vouchers and Push All are refused and nothing is written (not even the run log)   [Your login has expired (16-12-2026 13:13). Log in again.]
+PASS T0.11  An operator not assigned to this client cannot open it   [other@demo.test is not assigned to this client in Balantro (clients_data_entry_operators). Ask an administrator to assign the client.]
+PASS T0.12  ...nor pull or push for it (checked again in every run)   [other@demo.test is not assigned to this client in Balantro (clients_data_entry_operators). Ask an administrator to assign the client.]
+PASS T0.13  Operator deactivated in Balantro after logging in: the next run is refused   [Your user (deo@demo.test) is not active in Balantro.]
+PASS T0.14  Operator's type changed in Balantro: refused   [Only DataEntryOperator users can use the connector (deo@demo.test is Manager).]
+PASS T0.15  Valid login, active and assigned: the run goes ahead and its log names the user   [Done - Groups added: 29, Groups changed: 0, Ledgers added: 43, Ledgers changed: 0, Stock items added: 12, Stock items changed: 0]
+Balantro Tally Connector - MOCK test run 2026-12-16 13:13
+Simulated Tally (mocktally) on port 9400 with -keep-remoteid, and on port 9401 without; in-memory store.
+These results say nothing about real TallyPrime or SQL Server; see the real-environment checklist.
+
+== T1 Connection
+PASS T1.1  Tally company is matched to the Balantro client by GUID   [Shah Traders (demo client)]
+PASS T1.2  A company with no client is refused and nothing is written   [No Balantro client has the GUID of "શ્રી ગણેશ એન્ટરપ્રાઇઝ" (e5f6a7b8-0000-4c1e-9f00-000000000002). Set users.guid of the client to this GUID first (nothing was changed).]
+PASS T1.3  Tally not running: clear error   [Cannot reach Tally at http://localhost:9555: Connection refused 127.0.0.1:9555 (localhost:9555)]
+== T2 Financial years
+PASS T2.1  Years from books beginning to today   [2026-2027 2025-2026 2024-2025 2023-2024 2022-2023]
+PASS T2.2  Choosing a year creates its YearMaster row with iVchAlterID 0
+PASS T2.3  Choosing it again does not add a second row
+== T3 Pull masters
+     Groups added=28, Groups changed=1, Ledgers added=43, Ledgers changed=0, Stock items added=12, Stock items changed=0
+PASS T3.1  Pull masters completes
+PASS T3.2  One GroupMaster row per Tally group   [29 vs 29]
+PASS T3.3  Old GroupMaster row without GUID is adopted (same id, now with the GUID)
+PASS T3.4  Sub-group parent ids (Surat Debtors -> Sundry Debtors -> Current Assets -> primary 0)
+PASS T3.5  IsRevenue set for revenue groups only
+PASS T3.6  One LedgerMaster row per Tally ledger   [43 vs 43]
+PASS T3.7  Ledger group levels: primary / sub / sub-to-sub   [Current Assets / Sundry Debtors / Surat Debtors]
+PASS T3.8  Two-level ledger: sub-to-sub is 0
+PASS T3.9  users.iLedgerAlterID saved   [200 vs 200]
+PASS T3.10  Every ledger has the company GUID / its own GUID
+PASS T3.11  Second pull with no change in Tally changes nothing   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Stock items added=0, Stock items changed=0]
+     mock: edited ledger Shree Krishna Traders
+PASS T3.12  Ledger edited in Tally: only that ledger is read again (incremental)   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Stock items added=0, Stock items changed=0]
+PASS T3.13  Stock items saved   [12]
+== T4 Pull vouchers 2024-2025
+     Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=60, Voucher lines saved=215, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0
+PASS T4.1  Pull vouchers completes
+PASS T4.2  YearMaster.iVchAlterID moved to Tally's counter   [366 vs 366]
+PASS T4.3  Every voucher of the year stored once   [60 vs 60]
+PASS T4.4  Every ledger line stored once   [215 vs 215]
+PASS T4.5  Each voucher balances (DR + CR = 0)
+PASS T4.6  Signs: DRAmount <= 0, CRAmount >= 0
+PASS T4.7  Date text like 1-Apr-24   [1-Apr-24]
+PASS T4.8  All years outside 2024-2025 untouched
+PASS T4.9  No running balance left empty
+PASS T4.10  Connector's own check: every ledger adds up to Tally's closing   [match 42, differ 0]
+PASS T4.11  Independent check: last running balance of each ledger = Tally closing on 31-Mar-2025   [31 ledgers match]
+PASS T4.12  LedgerOpClBalance: revenue ledgers open at 0, balance-sheet ledgers carry forward   [Sales open 0, HDFC open -1257069.00]
+PASS T4.13  Second pull with no change: nothing saved, nothing removed   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers removed (deleted in Tally)=0, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+== T5 Incremental: all years, then edit, delete and add in Tally
+PASS T5.1  Pull vouchers 2026-2027   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=41, Voucher lines saved=149, Cancelled/optional (not stored)=1, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+PASS T5.1  Pull vouchers 2025-2026   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=58, Voucher lines saved=196, Cancelled/optional (not stored)=2, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+PASS T5.1  Pull vouchers 2023-2024   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=57, Voucher lines saved=206, Cancelled/optional (not stored)=3, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+PASS T5.1  Pull vouchers 2022-2023   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=60, Voucher lines saved=217, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=43, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+     mock: edited a1b2c3d4-000000d4 Journal 9
+PASS T5.2  Voucher edited in Tally: exactly that voucher is read again   [saved 1]
+PASS T5.3  ...and replaced, not duplicated
+     mock: deleted a1b2c3d4-00000023 2022-10-05 Sales GT/11
+PASS T5.4  Voucher deleted in Tally is removed from VchHistory   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers removed (deleted in Tally)=1, Running balances updated (ledgers)=4, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+PASS T5.5  Balances still add up after the delete
+     mock: added a1b2c3d4-0000011b
+FAIL T5.6  Voucher added in Tally is read (only that one)   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=4, Ledger balances saved=43, Vouchers saved=1, Voucher lines saved=2, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=2, Ledgers matching Tally=39, Ledgers not matching Tally=3]
+== T6 Failure: a ledger missing in LedgerMaster
+     Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=3, Ledger balances saved=42, Vouchers saved=56, Voucher lines saved=204, Cancelled/optional (not stored)=3, Vouchers failed=1, Running balances updated (ledgers)=31 | errors: Some vouchers could not be saved (see the list). YearMaster.iVchAlterID is kept at 167 so they are read again on the next run. Fix the cause (usually pull masters) and run Pull Vouchers again.
+PASS T6.1  The run reports the failure
+PASS T6.2  YearMaster.iVchAlterID stops just before the first failed voucher (never past it)   [167 vs 167]
+PASS T6.3  Failed vouchers are not stored
+PASS T6.4  Full master pull matches the old row by name and gives it its GUID (same id, no second row)   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=7, Stock items added=0, Stock items changed=3]
+FAIL T6.5  Next run completes the year without duplicates   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=3, Ledger balances saved=43, Vouchers saved=36, Voucher lines saved=124, Cancelled/optional (not stored)=1, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=30, Ledgers matching Tally=39, Ledgers not matching Tally=3]
+== T7 Failure: database error while saving
+PASS T7.1  Database error: run fails, AlterID not advanced, nothing stored   [Simulated SQL error (transaction rolled back)]
+PASS T7.2  Next run loads the year completely   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Ledger balances saved=43, Vouchers saved=59, Voucher lines saved=211, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=33, Ledgers matching Tally=42, Ledgers not matching Tally=0]
+PASS T7.3  Running balances left empty by a stopped run are filled next time
+== T8 Daily stock
+PASS T8.1  One row per day from 31-Mar-2024 to 31-Mar-2025   [366 rows]
+PASS T8.2  Values come from the Stock Summary (not all equal, not zero)
+PASS T8.3  Value of a day = total of that day's Stock Summary   [-15710.00]
+PASS T8.4  Restart from a date saves only those days, no duplicates   [Days saved=31]
+PASS T8.5  Client with hand-entered stock: daily stock not generated, YearMaster stock untouched
+PASS T8.6  Hand-entered stock saved with the old sign convention (x -1)
+== T9 Push (demo portal entries -> simulated Tally)
+     Sales outside 2025-2026 (not sent)=1, Sales failed=5, Purchase synced=2, Credit Notes failed=1, Debit Notes synced=1, Journal (JV) synced=1, Bank (Payment / Receipt / Contra) failed=1, Bank (Payment / Receipt / Contra) synced=3
+     SAL SAL-1 Failed: Voucher type 'Sales' uses Automatic numbering in Tally: Tally would give this voucher its own number instead of DEMO/S/001. Not sent (BlockNumberedPushIntoAutomatic = true). Use a voucher type with Manual or Automatic (Manual Override) numbering.
+     SAL SAL-2 Failed: Voucher type 'Sales' uses Automatic numbering in Tally: Tally would give this voucher its own number instead of DEMO/S/002. Not sent (BlockNumberedPushIntoAutomatic = true). Use a voucher type with Manual or Automatic (Manual Override) numbering.
+     SAL SAL-3 Failed: Voucher type 'Sales' uses Automatic numbering in Tally: Tally would give this voucher its own number instead of DEMO/S/003. Not sent (BlockNumberedPushIntoAutomatic = true). Use a voucher type with Manual or Automatic (Manual Override) numbering.
+     SAL SAL-4 Failed: Debit and credit do not match: the amounts add up to -20.00 instead of 0 (debit is negative, credit positive).
+     SAL SAL-6 Failed: Party ledger 'Unknown Party Ltd' does not exist in Tally.
+     CN CN-1 Failed: Voucher type 'Credit Note' uses Automatic numbering in Tally: Tally would give this voucher its own number instead of DEMO/CN/001. Not sent (BlockNumberedPushIntoAutomatic = true). Use a voucher type with Manual or Automatic (Manual Override) numbering.
+     BNK BNK-4 Failed: vch_type 'Transfer' is not Payment, Receipt or Contra.
+FAIL T9.1  New ledger created; existing one recognised; bad group fails
+FAIL T9.2  Exactly one ledger added in Tally   [43 -> 43]
+FAIL T9.3  Sales with items + taxes + round-off synced
+FAIL T9.4  Sales without items (standard GST) synced
+FAIL T9.5  Sales with custom GST rows synced   [Voucher type 'Sales' uses Automatic numbering in Tally: Tally would give this voucher its own number instead of DEMO/S/003. Not sent (BlockNumberedPushIntoAutomatic = true). Use a voucher type with Manual or Automatic (Manual Override) numbering.]
+PASS T9.6  Unbalanced sales fails with the reason, nothing sent   [Debit and credit do not match: the amounts add up to -20.00 instead of 0 (debit is negative, credit positive).]
+PASS T9.7  Entry dated outside the chosen year is not sent (stays saved)
+PASS T9.8  Unknown party ledger fails with the reason   [Party ledger 'Unknown Party Ltd' does not exist in Tally.]
+PASS T9.9  Two purchase bills with the same number and date from different suppliers are both created
+FAIL T9.10  Credit note (against invoice) and debit note synced   [Voucher type 'Credit Note' uses Automatic numbering in Tally: Tally would give this voucher its own number instead of DEMO/CN/001. Not sent (BlockNumberedPushIntoAutomatic = true). Use a voucher type with Manual or Automatic (Manual Override) numbering.]
+PASS T9.11  Journal synced
+PASS T9.12  Bank receipt, payment and contra synced; unknown vch_type fails
+PASS T9.13  Tally has exactly one new voucher per synced entry   [282 + 7 -> 289]
+PASS T9.14  Pushing again sends nothing (Synced rows are never sent again)   [Sales outside 2025-2026 (not sent)=1]
+PASS T9.15a  1.7.0: Retry from the Connector is refused with the reason; nothing sent   [ | errors: Retry from the Connector was removed in 1.7.0. Request the retry on the website (Tally Sync > Push History); after a Supervisor, Manager or Super Admin approves it, use 'Run approved retries' here.]
+PASS T9.15b  1.7.0: a normal Push does not send an entry that failed before (it needs an approved request)   [Corrected failed entries back to Pending=1, Sales outside 2025-2026 (not sent)=1, Sales failed=1]
+PASS T9.15c  1.7.0: a requested but NOT approved retry is not run   [Approved retries waiting=0]
+FAIL T9.15d  1.7.0: approved retry (never self-approved): the corrected entry is synced once; attempt Success with snapshot + SHA-256; audit claimed / succeeded   [Sales failed=1]
+FAIL T9.16  Lost result: sent again, found in Tally by REMOTEID, marked Synced, NOT created twice   [Sales outside 2025-2026 (not sent)=1, Purchase failed=1, Bank (Payment / Receipt / Contra) failed=1]
+FAIL T9.17a  1.7.0: 'Mark as already in Tally' is refused (P6a); the entry stays Failed
+FAIL T9.17b  1.7.0: Confirm from Tally of an entry Tally does not have: NotFoundInTally, entry unchanged, nothing sent   [Sales not found in Tally=1]
+FAIL T9.19a  Unconfirmed entry: Push does not send it   [Sales outside 2025-2026 (not sent)=1]
+FAIL T9.19b  Unconfirmed entry: even an APPROVED retry is not sent before Confirm from Tally reports 'not found' (attempt Cancelled / Stopped)
+FAIL T9.19c  Confirm from Tally finds it by its REMOTEID: Synced with Tally's GUID, nothing created   [Sales not found in Tally=1]
+PASS T9.19d  Every attempt has ended (none left Pending or Running) and each change has an audit row
+     CGST: Tally opening 205053.66 Cr | Balantro opening 210536.46 Cr | net movement 38647.98 | calculated closing 249184.44 Cr | Tally closing 243701.64 Cr | difference 5482.80 | cause: the opening saved in Balantro differs from Tally's (held opening: confirm it on the screen)
+     SGST: Tally opening 205053.66 Cr | Balantro opening 210536.46 Cr | net movement 38647.98 | calculated closing 249184.44 Cr | Tally closing 243701.64 Cr | difference 5482.80 | cause: the opening saved in Balantro differs from Tally's (held opening: confirm it on the screen)
+     Gujarat Fabricators: Tally opening 455202.72 Dr | Balantro opening 527088.32 Dr | net movement 0.00 | calculated closing 527088.32 Dr | Tally closing 455202.72 Dr | difference -71885.60 | cause: the opening saved in Balantro differs from Tally's (held opening: confirm it on the screen)
+FAIL T9.18  Pushed vouchers come back in the next pull and balances still add up   [Groups added=0, Groups changed=0, Ledgers added=0, Ledgers changed=0, Opening balances held (differ from Tally, not saved)=4, Ledger balances saved=43, Vouchers saved=7, Voucher lines saved=20, Vouchers removed (deleted in Tally)=0, Running balances updated (ledgers)=11, Ledgers matching Tally=39, Ledgers not matching Tally=3]
+== T10 Duplicate safety when Tally does not keep the REMOTEID (second simulated Tally)
+FAIL T10.1  Push works the same   [0 synced]
+FAIL T10.2  Lost result: NOT created twice (numbered sales found by number; purchase and bank by date + amounts); left Failed for a person to check   [count 289 vs 282]
+
+RESULT: 80 passed, 18 failed
+

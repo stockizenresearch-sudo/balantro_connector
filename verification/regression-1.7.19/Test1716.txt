@@ -1,0 +1,53 @@
+Balantro Tally Connector 1.7.16 - Refresh of failed entries + Bank Name MOCK tests 2026-12-16 13:15
+Simulated Tally on port 9400; in-memory store. Not real TallyPrime / SQL Server.
+
+PASS U1  Bank Name: a ledger under Bank Accounts / Bank OD A/c / a sub-group of Bank Accounts is valid
+PASS U2  Bank Name: empty, unknown, Cash-in-Hand and a group loop are refused with the reason
+== B Bank Name
+     Sales synced=3, Sales failed=3, Bank (Payment / Receipt / Contra) failed=4, Bank (Payment / Receipt / Contra) synced=3
+     SAL SAL-2 Failed: Party ledger 'Unknown Party Ltd' does not exist in Tally.
+     SAL SAL-3 Failed: Party ledger 'Unknown Party Ltd' does not exist in Tally.
+     SAL SAL-4 Failed: Party ledger 'Unknown Party Ltd' does not exist in Tally.
+     BNK BNK-2 Failed: Bank Name 'Cash' is not a bank ledger in Tally (its group is 'Cash-in-Hand', not under Bank Accounts, Bank OD A/c or Bank OCC A/c). Choose the bank ledger of this entry on the website (Bank Name); it is sent at the next Push after the correction.
+     BNK BNK-3 Failed: Bank Name (bank_name) is empty: a bank entry is never sent without its bank ledger.
+     BNK BNK-4 Failed: Bank Name 'No Such Bank' is not a ledger in Tally. Choose the bank ledger of this entry on the website (Bank Name); it is sent at the next Push after the correction.
+     BNK BNK-5 Failed: Bank Name 'HDFC Bank' and the ledger are the same ledger.
+PASS B1  Receipt with a bank ledger (HDFC Bank, Bank Accounts) synced
+PASS B2  Bank Name = Cash (Cash-in-Hand) refused before sending: 'not a bank ledger'   [Bank Name 'Cash' is not a bank ledger in Tally (its group is 'Cash-in-Hand', not under Bank Accounts, Bank OD A/c or Bank OCC A/c). Choose the bank ledger of this entry on the website (Bank Name); it is sent at the next Push after the correction.]
+PASS B3  Empty Bank Name refused   [Bank Name (bank_name) is empty: a bank entry is never sent without its bank ledger.]
+PASS B4  Bank Name that is not a ledger in Tally refused   [Bank Name 'No Such Bank' is not a ledger in Tally. Choose the bank ledger of this entry on the website (Bank Name); it is sent at the next Push after the correction.]
+PASS B5  Bank Name equal to the other ledger refused   [Bank Name 'HDFC Bank' and the ledger are the same ledger.]
+PASS B6  Contra HDFC Bank / Cash synced; Bank Name with other spacing / case accepted (Tally names are case-insensitive)
+PASS B7  Only valid entries reached Tally (refused bank entries created nothing)   [8007 -> 8013, synced 6]
+PASS B8  Each refused bank entry has a failed attempt (ValidationFailed) with the reason
+PASS B9  Sales with a party not in Tally failed (S2, S3, S4)
+== R Refresh of failed entries
+PASS R1  Refresh with nothing corrected changes nothing (failed entries stay failed, wait for an approved retry)   [Refresh of failed entries: 7 checked, 0 corrected entries back to Pending, 7 not corrected (a retry is requested and approved on the website).]
+PASS R2  Counts: failed entries are not counted as Pending   [bank 0/4 sales 0/3]
+     Refresh of failed entries: 7 checked, 2 corrected entries back to Pending, 5 not corrected (a retry is requested and approved on the website).
+     SAL-2 (R16/S/002): corrected on the website - back to Pending.
+     BNK-2 (R16-2): its data differs from what attempt 1 sent - back to Pending.
+PASS R3  Bank entry corrected (Bank Name) without the website's mark: data differs from the failed attempt -> back to Pending
+PASS R4  Sales entry with the website's 'Corrected on' mark -> back to Pending
+PASS R5  Each return to Pending has an audit row (Failed -> Pending) with the previous reason; no attempt is created
+PASS R6  Counts after Refresh: the corrected entries are Pending   [1 / 1]
+PASS R7  Push sends the corrected entries with the latest website data (Bank Name HDFC Bank, party Mehta Textiles): Synced, created once   [Sales synced=1, Bank (Payment / Receipt / Contra) synced=1]
+PASS R8  Entries not corrected are still not sent by Push (retry approval kept)
+PASS R9  Corrected entry with an open retry request is NOT returned to Pending; the mark is replaced by the reason (website shows it failed)   [Not sent again automatically: a retry request is open on the website (it is sent by Run approved retries once approved). Previous reason: Party ledger 'Unknown Party Ltd' does not exist in Tally.]
+PASS R10  Push does not send it while the request waits for approval   [ | warnings: 1 corrected failed entry was not sent again: SAL-3 (R16/S/003): corrected, but not back to Pending - a retry request is open on the website (it is sent by Run approved retries once approved).]
+PASS R11  After approval, Run approved retries sends it once with the corrected data (Joshi Brothers): Synced   [Sales synced=1 | warnings: 1 corrected failed entry was not sent again: SAL-3 (R16/S/003): corrected, but not back to Pending - a retry request is open on the website (it is sent by Run approved retries once approved).]
+PASS R12  Corrected entry that Tally may already have (unconfirmed) stays failed and is not sent (duplicate protection)   [Not sent again automatically: Tally may already have this voucher (created but not confirmed) and Confirm from Tally has not reported it as not found in the last 24 hours. Not sent. Previous reason: Tally reported the entry as created but it could not be read back to confirm it. Check Tally; pushing again is safe.]
+PASS R13  Corrected entry whose last attempt was stopped before Tally answered stays failed (Confirm from Tally first)
+PASS R14  ... after Confirm from Tally reports 'not found', the next Push returns it to Pending and sends it once   [Corrected failed entries back to Pending=1, Bank (Payment / Receipt / Contra) synced=1 | warnings: 1 corrected failed entry was not sent again: SAL-4 (R16/S/004): corrected, but not back to Pending - Tally may already have this voucher (created but not confirmed) and Confirm from Tally has not reported it as not found in the last 24 hours. Not sent.]
+PASS R15  A Synced entry (edited afterwards) is neither returned nor sent again
+PASS R16  A failed entry that has a Tally GUID is never returned to Pending
+FAIL R17  Lost result: corrected entry returned at the start of Push, found in Tally by its REMOTEID: Synced, NOT created twice   [Corrected failed entries back to Pending=1, Sales failed=1 | warnings: 1 corrected failed entry was not sent again: SAL-4 (R16/S/004): corrected, but not back to Pending - Tally may already have this voucher (created but not confirmed) and Confirm from Tally has not reported it as not found in the last 24 hours. Not sent.]
+PASS R18  Return to Pending refuses when the entry changed meanwhile (other sync_error)
+PASS R19  Corrected entry still with a wrong Bank Name: sent to the check again, refused again, nothing created   [Corrected failed entries back to Pending=1, Bank (Payment / Receipt / Contra) failed=1 | warnings: 1 corrected failed entry was not sent again: SAL-4 (R16/S/004): corrected, but not back to Pending - Tally may already have this voucher (created but not confirmed) and Confirm from Tally has not reported it as not found in the last 24 hours. Not sent.]
+PASS R20  Data comparison ignores push columns, number format, spaces and key order; a real change is found
+PASS R21  Every attempt ended; every change has an audit row
+== X Website -> Connector -> Tally (row written by the Laravel test)
+FAIL X0  Website row loaded (TFR_CONTRACT not set)
+
+RESULT: 31 passed, 2 failed
+
